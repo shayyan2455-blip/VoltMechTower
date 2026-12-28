@@ -1,0 +1,65 @@
+import { useEffect, useState } from 'react';
+import { supabase } from './supabase.js';
+import Admin from './Admin.jsx';
+import Results from './Results.jsx';
+
+const fields = [['inlet', 'Water inlet (TWin)'], ['outlet', 'Water outlet (TWout)'], ['wet_bulb', 'Wet bulb (TWB)']];
+
+export default function Dashboard({ user }) {
+  const [form, setForm] = useState({ flow: '', flow_unit: 'm3/hr', inlet: '', outlet: '', wet_bulb: '', temp_unit: 'C' });
+  const [shown, setShown] = useState(null);
+  const [history, setHistory] = useState([]);
+  const [error, setError] = useState('');
+  const [admin, setAdmin] = useState(false);
+  const set = (e) => { setForm({ ...form, [e.target.name]: e.target.value }); setShown(null); };
+
+  async function load() {
+    const { data } = await supabase.from('readings').select('*').order('id', { ascending: false }).limit(10);
+    setHistory(data ?? []);
+  }
+  useEffect(() => {
+    load();
+    supabase.from('profiles').select('role').eq('id', user.id).single()
+      .then(({ data }) => setAdmin(data?.role === 'superadmin'));
+  }, [user.id]);
+
+  async function submit(e) {
+    e.preventDefault();
+    setError(''); setShown(null);
+    const { data, error } = await supabase.rpc('calculate', form);
+    if (error) return setError(error.message);
+    setShown({ inputs: form, result: data });
+    load();
+  }
+
+  const r = shown?.result;
+  return (
+    <>
+      <section>
+        <h2>Select a cooling tower</h2>
+        <form className="row" onSubmit={submit}>
+          <label>Water flow rate<input name="flow" type="number" step="any" value={form.flow} onChange={set} required /></label>
+          <label>Flow unit<select name="flow_unit" value={form.flow_unit} onChange={set}>
+            {['m3/hr', 'lpm', 'GPM', 'IMGPM'].map((u) => <option key={u}>{u}</option>)}</select></label>
+          {fields.map(([n, l]) => <label key={n}>{l}<input name={n} type="number" step="any" value={form[n]} onChange={set} required /></label>)}
+          <label>Temperature unit<select name="temp_unit" value={form.temp_unit} onChange={set}><option>C</option><option>F</option></select></label>
+          <button>Submit</button>
+        </form>
+        {error && <p className="error" role="alert">{error}</p>}
+        {r && <Results key={r.id} inputs={shown.inputs} result={r} />}
+      </section>
+      <section className="noprint">
+        <h2>Recent readings</h2>
+        <ul className="list">
+          {history.map((h) => (
+            <li key={h.id}>
+              <span>{new Date(h.created_at).toLocaleString()}: {h.inputs.flow} {h.inputs.flow_unit}, {h.inputs.inlet}/{h.inputs.outlet}/{h.inputs.wet_bulb} °{h.inputs.temp_unit}, {h.result.capacity} RT</span>
+              <button onClick={() => { setShown({ ...h, result: { ...h.result, id: h.id } }); setForm(h.inputs); scrollTo(0, 0); }}>View</button>
+            </li>
+          ))}
+        </ul>
+      </section>
+      {admin && <div className="noprint"><Admin /></div>}
+    </>
+  );
+}
