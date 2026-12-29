@@ -52,7 +52,7 @@ export default function App() {
   return (
     <>
       <header className={user ? 'app' : ''}>
-        <a className="brand" href="#top"><Logo /><span>VoltMech <em>Engineering</em></span></a>
+        <a className="brand" href="#top"><Logo /><span>VOLTMECH <em>ENGINEERING</em></span></a>
         {user && <button className="out" onClick={() => supabase.auth.signOut()}>Log out</button>}
         <button className="toggle" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
           aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}>
@@ -87,7 +87,7 @@ export default function App() {
         </section>
         </>}
       </main>
-      <footer>© {new Date().getFullYear()} VoltMech Engineering</footer>
+      <footer>© {new Date().getFullYear()} VOLTMECH ENGINEERING</footer>
     </>
   );
 }
