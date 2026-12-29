@@ -38,19 +38,19 @@ export default function Results({ inputs, result: r }) {
   return (
     <div className="result">
       <div className="grid">
-        {t('TWin', r.inlet_c)}
-        {t('TWout', r.outlet_c)}
-        {t('TWB', r.wet_bulb_c)}
+        {t('Hot Water Inlet', r.inlet_c)}
+        {t('Cold Water Outlet', r.outlet_c)}
+        {t('Wet bulb', r.wet_bulb_c)}
         <Row label="Water flow rate" value={num(r.flow_m3h * flowUnits[flow])} unit={flow} options={Object.keys(flowUnits)} onChange={setFlow} />
         {t('Range', r.range_c, true)}
         {t('Approach', r.approach_c, true)}
         <Row label="Total Heat Load" value={num(r.heat_kw * heatUnits[heat])} unit={heat} options={Object.keys(heatUnits)} onChange={setHeat} />
       </div>
-      <svg className="arrows" viewBox="0 0 520 80" role="img" aria-label="Range runs from water inlet to outlet, approach from outlet to wet bulb">
+      <svg className="arrows" viewBox="0 0 520 80" role="img" aria-label="Range runs from hot water inlet to cold water outlet, approach from cold water outlet to wet bulb">
         <path fill="#f00" d="M0 42h264V30l24 24-24 24V66H0z" />
         <path fill="#0070c0" d="M290 42h186V30l24 24-24 24V66H290z" />
-        <g fill="currentColor" fontSize="14">
-          <text x="0" y="18">Tw,in</text><text x="115" y="18">RANGE</text><text x="260" y="18">Tw,out</text><text x="336" y="18">APPROACH</text><text x="466" y="18">TWB</text>
+        <g fill="currentColor" fontSize="11">
+          <text x="0" y="18">Hot Water Inlet</text><text x="115" y="18">RANGE</text><text x="220" y="18">Cold Water Outlet</text><text x="355" y="18">APPROACH</text><text x="460" y="18">Wet bulb</text>
         </g>
       </svg>
       <h3 className="total">Total cooling tower capacity required: {r.capacity} RT</h3>

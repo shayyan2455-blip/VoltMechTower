@@ -5,7 +5,7 @@ import Password from './Password.jsx';
 import Otp from './Otp.jsx';
 import Results from './Results.jsx';
 
-const fields = [['inlet', 'Water inlet (TWin)'], ['outlet', 'Water outlet (TWout)'], ['wet_bulb', 'Wet bulb (TWB)']];
+const fields = [['inlet', 'Hot Water Inlet'], ['outlet', 'Cold Water Outlet'], ['wet_bulb', 'Wet bulb']];
 
 export default function Dashboard({ user }) {
   const [form, setForm] = useState({ flow: '', flow_unit: 'm3/hr', inlet: '', outlet: '', wet_bulb: '', temp_unit: 'C' });
@@ -56,11 +56,17 @@ export default function Dashboard({ user }) {
       <section>
         <h2>Select a cooling tower</h2>
         <form className="row" onSubmit={submit}>
-          <label>Water flow rate<input name="flow" type="number" step="any" value={form.flow} onChange={set} required /></label>
-          <label>Flow unit<select name="flow_unit" value={form.flow_unit} onChange={set}>
-            {['m3/hr', 'lpm', 'GPM', 'IMGPM'].map((u) => <option key={u}>{u}</option>)}</select></label>
-          {fields.map(([n, l]) => <label key={n}>{l}<input name={n} type="number" step="any" value={form[n]} onChange={set} required /></label>)}
-          <label>Temperature unit<select name="temp_unit" value={form.temp_unit} onChange={set}><option>C</option><option>F</option></select></label>
+          <label>Water flow rate
+            <span className="input-unit"><span className="unit">m3/hr</span><input name="flow" type="number" step="any" value={form.flow} onChange={set} required /></span>
+          </label>
+          {fields.map(([n, l]) => <label key={n}>{l}
+            <span className="input-unit">
+              <select className="unit" name="temp_unit" aria-label={`${l} unit`} value={form.temp_unit} onChange={set}>
+                <option value="C">°C</option><option value="F">°F</option>
+              </select>
+              <input name={n} type="number" step="any" value={form[n]} onChange={set} required />
+            </span>
+          </label>)}
           <button>Submit</button>
         </form>
         {error && <p className="error" role="alert">{error}</p>}
