@@ -95,3 +95,7 @@ section.calc{max-width:760px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .joined select{width:auto}
 .panel button{padding:1rem;border-radius:14px;font-size:1.1rem}
 @media(max-width:800px){header.app .out{padding:.4rem .7rem}}
+.hot .input-unit .unit,.hot .input-unit input,.cold .input-unit .unit,.cold .input-unit input{border-width:1px;border-color:#8884}
+.hot .input-unit .unit{background:#c62828;border-color:#c62828;color:#fff}
+.cold .input-unit .unit{background:#0062a8;border-color:#0062a8;color:#fff}
+.hot .unit option,.cold .unit option{background:var(--bg);color:var(--text)}
