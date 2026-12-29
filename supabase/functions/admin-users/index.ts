@@ -47,7 +47,7 @@ Deno.serve(async (req) => {
     if (error) return reply({ error: error.message });
     await log('removed', target.email);
   }
-  const { data: users } = await db.from('profiles').select('id, email, role').order('email');
+  const { data: users } = await db.from('profiles').select('id, email, role').neq('role', 'superadmin').order('email');
   const { data: logs } = await db.from('audit_log').select('*').order('id', { ascending: false }).limit(20);
   return reply({ users, logs });
 });
