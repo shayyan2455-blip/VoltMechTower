@@ -46,26 +46,41 @@ export default function Dashboard({ user }) {
 
   const page = (
     <>
-      <section>
-        <h2>Select a cooling tower</h2>
-        <form className="row" onSubmit={submit}>
-          <label>Water flow rate
-            <span className="input-unit"><span className="unit">m3/hr</span><input name="flow" type="number" step="any" value={form.flow} onChange={set} required /></span>
+      <section className="calc">
+        <nav className="crumbs" aria-label="Breadcrumb">Dashboard <span aria-hidden="true">›</span> <b>Cooling Tower</b></nav>
+        <p className="eyebrow">VOLTMECH / SELECTION SUITE</p>
+        <h1><strong>Cooling Tower</strong> Performance Calculator</h1>
+        <p className="tagline">Precision engineering. Intelligent selection.</p>
+        <div className="stats">
+          {[['Water Flow', 'm³/hr', 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],
+            ['Temperature', `°${form.temp_unit}`, 'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z'],
+            ['Approach', `°${form.temp_unit}`, 'M4 4h16v16H4zM4 15l5-5 4 4 7-7']].map(([label, value, icon]) => (
+            <div key={label}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
+              <span>{label}</span>
+              <b>{value}</b>
+            </div>
+          ))}
+        </div>
+        <form className="panel" onSubmit={submit}>
+          <div className="panel-head"><h2>Operating Parameters</h2><span>01 / INPUT</span></div>
+          <label className="wide">Water Flow Rate
+            <span className="input-unit"><span className="unit">m³/hr</span><input placeholder="Enter value" name="flow" type="number" step="any" value={form.flow} onChange={set} required /></span>
           </label>
-          {fields.map(([n, l, accent]) => <label key={n} className={accent}>{l}
+          {fields.map(([n, l, accent]) => <label key={n} className={n === 'wet_bulb' ? 'wide' : accent}>{l}
             <span className="input-unit">
               <select className="unit" name="temp_unit" aria-label={`${l} unit`} value={form.temp_unit} onChange={set}>
                 <option value="C">°C</option><option value="F">°F</option>
               </select>
-              <input name={n} type="number" step="any" value={form[n]} onChange={set} required />
+              <input placeholder="Enter value" name={n} type="number" step="any" value={form[n]} onChange={set} required />
             </span>
           </label>)}
-          <button>Submit</button>
+          <button className="wide">Run Calculation →</button>
         </form>
         {error && <p className="error" role="alert">{error}</p>}
         {r && <Results key={r.id} inputs={shown.inputs} result={r} />}
       </section>
-      <div className="noprint"><Password /></div>
+      <div id="account" className="noprint"><Password /></div>
       {admin && <div className="noprint"><Admin /></div>}
     </>
   );

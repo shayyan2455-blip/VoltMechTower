@@ -62,3 +62,36 @@ section:has(.row)>*{transform:none;opacity:1}
 .print-btn{padding:.4rem .9rem;border-radius:6px;font-size:.9rem;margin-left:.4rem}
 .chart{display:none}
 @media print{@page{size:A4 portrait;margin:8mm}main:has(.chart)>section:not(:has(.chart)),section:has(.chart)>:not(.result),.result>:not(.chart){display:none!important}section,.result{padding:0!important;margin:0!important;background:#fff!important}.chart{display:block;width:100%;max-height:270mm}}
+header.app{background:linear-gradient(135deg,#0f2e1f,#17422c);color:#fff;gap:.6rem}
+:root[data-theme=dark] header.app{background:#101010;border-bottom:2px solid var(--main)}
+header.app .brand,header.app .brand em,header.app .toggle{color:#fff}
+header.app .brand .logo{background:#fff;border-radius:8px;padding:4px;width:38px;height:38px}
+header.app .toggle{border-color:#fff6}
+header .profile{margin-left:auto;width:32px;color:#fff;display:grid}
+header .profile+.out{margin-left:0}
+header.app .out{background:none;border:1px solid #fff6}
+.profile svg,.stats svg{width:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+section.calc{max-width:760px;margin:0 auto;padding:1rem 1.25rem 3rem}
+.calc>*{transform:none!important;opacity:1!important}
+.crumbs{font-size:.9rem;padding-bottom:.75rem;border-bottom:1px solid #8883;margin-bottom:1.5rem}
+.crumbs b{color:var(--main)}
+.eyebrow{font-size:.8rem;font-weight:500;letter-spacing:.06em;color:var(--main)}
+.calc h1{font-size:2.4rem;font-weight:600}
+.calc h1 strong{display:block;font-weight:700}
+.tagline{opacity:.7}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin:1.25rem 0}
+.stats>div{display:grid;gap:.15rem;padding:.9rem;background:var(--bg2);border-radius:14px;border:1px solid #8883}
+.stats svg{width:22px;color:var(--main)}
+.stats span{font-size:.85rem;opacity:.7}
+.stats b{font-size:1.3rem}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:1rem .75rem;padding:1.25rem;border:1px solid #8884;border-radius:20px;box-shadow:0 8px 24px #0001}
+.panel .wide,.panel-head{grid-column:1/-1}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.panel-head h2{margin:0;font-size:1.5rem}
+.panel-head span{font-size:.8rem;font-weight:500;color:var(--main);background:var(--bg2);padding:.2rem .7rem;border-radius:99px;white-space:nowrap}
+.panel label{font-size:.9rem;min-width:0}
+.panel input,.panel label>select{width:100%;min-width:0;background:var(--bg2)}
+.joined{display:flex;gap:.5rem}
+.joined select{width:auto}
+.panel button{padding:1rem;border-radius:14px;font-size:1.1rem}
+@media(max-width:800px){header.app .out{padding:.4rem .7rem}}
