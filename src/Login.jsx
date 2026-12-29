@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { supabase } from './supabase.js';
+import PasswordInput from './PasswordInput.jsx';
 
 export default function Login() {
   const [error, setError] = useState('');
@@ -19,7 +20,7 @@ export default function Login() {
     <form className="login" onSubmit={submit}>
       <h2>Log in</h2>
       <label>Email<input name="email" type="email" autoComplete="username" required /></label>
-      <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
+      <PasswordInput label="Password" name="password" autoComplete="current-password" required />
       {error && <p className="error" role="alert">{error}</p>}
       <button disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
       <small>Accounts are created by your administrator.</small>

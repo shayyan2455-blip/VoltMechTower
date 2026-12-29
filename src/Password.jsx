@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { supabase } from './supabase.js';
+import PasswordInput from './PasswordInput.jsx';
 
 export default function Password() {
   const [message, setMessage] = useState('');
@@ -21,7 +22,7 @@ export default function Password() {
       <h2>Change password</h2>
       <form className="row" onSubmit={save}>
         {[['password', 'New password'], ['again', 'Repeat new password']].map(([n, l]) => (
-          <input key={n} name={n} type="password" placeholder={l} aria-label={l} minLength="10" autoComplete="new-password" required />
+          <PasswordInput key={n} name={n} placeholder={l} aria-label={l} minLength="10" autoComplete="new-password" required />
         ))}
         <button>Change</button>
       </form>
