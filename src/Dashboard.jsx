@@ -13,6 +13,7 @@ export default function Dashboard({ user }) {
   const [error, setError] = useState('');
   const [admin, setAdmin] = useState(null);
   const [otp, setOtp] = useState(false);
+  const [outUnit, setOutUnit] = useState('C');
   const set = (e) => { setForm({ ...form, [e.target.name]: e.target.value }); setShown(null); };
 
   useEffect(() => {
@@ -78,7 +79,7 @@ export default function Dashboard({ user }) {
           <button className="wide">Run Calculation →</button>
         </form>
         {error && <p className="error" role="alert">{error}</p>}
-        {r && <Results key={r.id} inputs={shown.inputs} result={r} />}
+        {r && <Results key={r.id} result={r} unit={outUnit} onUnit={setOutUnit} />}
       </section>
       <div id="account" className="noprint"><Password /></div>
       {admin && <div className="noprint"><Admin /></div>}

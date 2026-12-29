@@ -110,3 +110,5 @@ section.calc{max-width:760px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .ladder .bulb{border-color:#5f7f7a}
 .result table{width:100%;border-collapse:collapse;text-align:left;margin:1rem 0}
 .result th,.result td{padding:.5rem 0;border-bottom:1px solid #8884}
+.result-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.result-head select{padding:.3rem .5rem}

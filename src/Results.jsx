@@ -3,10 +3,10 @@ import { supabase } from './supabase.js';
 
 const num = (v) => +v.toFixed(2);
 
-export default function Results({ inputs, result: r }) {
+export default function Results({ result: r, unit: chosen, onUnit }) {
   const [chart, setChart] = useState('');
   const [error, setError] = useState('');
-  const f = inputs.temp_unit === 'F';
+  const f = chosen === 'F';
   const unit = f ? '°F' : '°C';
   const temp = (c) => `${f ? num(c * 9 / 5 + 32) : c} ${unit}`;
   const gap = (c) => `${f ? num(c * 9 / 5) : c} ${unit}`;
@@ -21,7 +21,12 @@ export default function Results({ inputs, result: r }) {
 
   return (
     <div className="result">
-      <p className="label">Required capacity</p>
+      <div className="result-head">
+        <p className="label">Required capacity</p>
+        <select aria-label="Result temperature unit" value={chosen} onChange={(e) => onUnit(e.target.value)}>
+          <option value="C">°C</option><option value="F">°F</option>
+        </select>
+      </div>
       <p className="capacity">{r.capacity} <small>RT</small></p>
       <ul className="ladder">
         <li className="in"><b>{temp(r.inlet_c)}</b> Hot water in</li>
