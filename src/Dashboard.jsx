@@ -52,8 +52,7 @@ export default function Dashboard({ user }) {
           <label>Water flow rate
             <span className="input-unit"><span className="unit">m3/hr</span><input name="flow" type="number" step="any" value={form.flow} onChange={set} required /></span>
           </label>
-          {fields.map(([n, l, accent]) => <label key={n} className={accent}>
-            <span className="tag">{l}</span>
+          {fields.map(([n, l, accent]) => <label key={n} className={accent}>{l}
             <span className="input-unit">
               <select className="unit" name="temp_unit" aria-label={`${l} unit`} value={form.temp_unit} onChange={set}>
                 <option value="C">°C</option><option value="F">°F</option>

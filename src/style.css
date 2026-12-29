@@ -42,8 +42,9 @@ section:not(.hero)>*{transform:perspective(900px) translateY(calc((1 - var(--p,1
 .input-unit{display:flex;align-items:stretch}
 .unit{display:flex;align-items:center;justify-content:center;padding:.7rem .6rem;border:1px solid #8888;border-right:0;border-radius:8px 0 0 8px;background:var(--bg2);color:var(--text);font:inherit;font-weight:500;white-space:nowrap}
 .input-unit input{border-radius:0 8px 8px 0;min-width:0}
-.hot{--tag:var(--hot)} .cold{--tag:var(--cold)}
-.tag{justify-self:start;border-bottom:3px solid var(--tag,transparent);padding-bottom:.1rem}
+.hot .input-unit{--tag:var(--hot)} .cold .input-unit{--tag:var(--cold)}
+.input-unit .unit,.input-unit input{border-color:var(--tag,#8888)}
+.hot .input-unit .unit,.hot .input-unit input,.cold .input-unit .unit,.cold .input-unit input{border-width:2px}
 select{font:inherit;padding:.7rem;border-radius:8px;border:1px solid #8888;background:var(--bg);color:var(--text)}
 .result{margin-top:2rem;padding:1.5rem;background:var(--bg2);border-radius:14px}
 .result ol{padding-left:1.5rem;margin-bottom:1rem}

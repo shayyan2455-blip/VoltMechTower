@@ -5,10 +5,10 @@ const heatUnits = { kW: 1, 'BTU/hr': 3412.1425, 'kcal/hr': 859.845, TR: 0.284345
 const flowUnits = { 'm3/hr': 1, lpm: 1000 / 60, GPM: 1 / 0.227124708, IMGPM: 1 / 0.2727654 };
 const num = (v) => +v.toFixed(2);
 
-function Row({ label, value, unit, options, onChange, accent }) {
+function Row({ label, value, unit, options, onChange }) {
   return (
-    <div className={`cell ${accent ?? ''}`}>
-      <span className="tag">{label}</span>
+    <div className="cell">
+      <span>{label}</span>
       <b>{value} {unit}</b>
       <select aria-label={`${label} unit`} value={unit.replace('°', '')} onChange={(e) => onChange(e.target.value)}>
         {options.map((o) => <option key={o}>{o}</option>)}
@@ -23,8 +23,8 @@ export default function Results({ inputs, result: r }) {
   const [heat, setHeat] = useState('kW');
   const [chart, setChart] = useState('');
   const [error, setError] = useState('');
-  const t = (label, c, difference, accent) => (
-    <Row label={label} value={temp === 'F' ? num(c * 9 / 5 + (difference ? 0 : 32)) : c} unit={`°${temp}`} options={['C', 'F']} onChange={setTemp} accent={accent} />
+  const t = (label, c, difference) => (
+    <Row label={label} value={temp === 'F' ? num(c * 9 / 5 + (difference ? 0 : 32)) : c} unit={`°${temp}`} options={['C', 'F']} onChange={setTemp} />
   );
 
   async function printChart() {
@@ -38,8 +38,8 @@ export default function Results({ inputs, result: r }) {
   return (
     <div className="result">
       <div className="grid">
-        {t('Hot Water Inlet', r.inlet_c, false, 'hot')}
-        {t('Cold Water Outlet', r.outlet_c, false, 'cold')}
+        {t('Hot Water Inlet', r.inlet_c)}
+        {t('Cold Water Outlet', r.outlet_c)}
         {t('Wet bulb', r.wet_bulb_c)}
         <Row label="Water flow rate" value={num(r.flow_m3h * flowUnits[flow])} unit={flow} options={Object.keys(flowUnits)} onChange={setFlow} />
         {t('Range', r.range_c, true)}
