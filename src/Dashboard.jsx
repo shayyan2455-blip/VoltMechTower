@@ -14,7 +14,14 @@ export default function Dashboard({ user }) {
   const [admin, setAdmin] = useState(null);
   const [otp, setOtp] = useState(false);
   const [outUnit, setOutUnit] = useState('C');
+  const [hash, setHash] = useState(location.hash);
   const set = (e) => { setForm({ ...form, [e.target.name]: e.target.value }); setShown(null); };
+
+  useEffect(() => {
+    const change = () => { setHash(location.hash); scrollTo(0, 0); };
+    addEventListener('hashchange', change);
+    return () => removeEventListener('hashchange', change);
+  }, []);
 
   useEffect(() => {
     supabase.from('profiles').select('role').eq('id', user.id).single()
@@ -45,9 +52,15 @@ export default function Dashboard({ user }) {
   const r = shown?.result;
   if (admin === null) return <section><p>Loading…</p></section>;
 
+  const tabs = [['calculator', 'Calculator'], ['account', 'Change password'], ...(admin ? [['accounts', 'Accounts']] : [])];
+  const view = tabs.find(([id]) => hash === `#${id}`)?.[0] ?? 'calculator';
+
   const page = (
     <>
-      <section className="calc">
+      <nav className="tabs noprint" aria-label="Dashboard pages">
+        {tabs.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={view === id ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <section className="calc" hidden={view !== 'calculator'}>
         <nav className="crumbs" aria-label="Breadcrumb">Dashboard <span aria-hidden="true">›</span> <b>Cooling Tower</b></nav>
         <p className="eyebrow">VOLTMECH / SELECTION SUITE</p>
         <h1><strong>Cooling Tower</strong> Performance Calculator</h1>
@@ -81,8 +94,8 @@ export default function Dashboard({ user }) {
         {error && <p className="error" role="alert">{error}</p>}
         {r && <Results key={r.id} result={r} unit={outUnit} onUnit={setOutUnit} />}
       </section>
-      <div id="account" className="noprint"><Password /></div>
-      {admin && <div className="noprint"><Admin /></div>}
+      {view === 'account' && <div className="page noprint"><Password /></div>}
+      {view === 'accounts' && <div className="page noprint"><Admin /></div>}
     </>
   );
   return admin && otp ? <Otp>{page}</Otp> : page;
