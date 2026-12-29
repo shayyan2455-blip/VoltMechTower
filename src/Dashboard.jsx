@@ -8,7 +8,7 @@ import Results from './Results.jsx';
 const fields = [['inlet', 'Hot Water Inlet', 'hot'], ['outlet', 'Cold Water Outlet', 'cold'], ['wet_bulb', 'Wet bulb', '']];
 
 export default function Dashboard({ user }) {
-  const [form, setForm] = useState({ flow: '', flow_unit: 'm3/hr', inlet: '', outlet: '', wet_bulb: '', temp_unit: 'C' });
+  const [form, setForm] = useState({ flow: '', flow_unit: 'm3/hr', inlet: '', outlet: '', wet_bulb: '', inlet_unit: 'C', outlet_unit: 'C', wet_bulb_unit: 'C' });
   const [shown, setShown] = useState(null);
   const [error, setError] = useState('');
   const [admin, setAdmin] = useState(null);
@@ -54,8 +54,8 @@ export default function Dashboard({ user }) {
         <p className="tagline">Precision engineering. Intelligent selection.</p>
         <div className="stats">
           {[['Water Flow', 'm³/hr', 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],
-            ['Temperature', `°${form.temp_unit}`, 'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z'],
-            ['Approach', `°${form.temp_unit}`, 'M4 4h16v16H4zM4 15l5-5 4 4 7-7']].map(([label, value, icon]) => (
+            ['Temperature', `°${form.inlet_unit}`, 'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z'],
+            ['Approach', `°${outUnit}`, 'M4 4h16v16H4zM4 15l5-5 4 4 7-7']].map(([label, value, icon]) => (
             <div key={label}>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>
               <span>{label}</span>
@@ -70,7 +70,7 @@ export default function Dashboard({ user }) {
           </label>
           {fields.map(([n, l, accent]) => <label key={n} className={n === 'wet_bulb' ? 'wide' : accent}>{l}
             <span className="input-unit">
-              <select className="unit" name="temp_unit" aria-label={`${l} unit`} value={form.temp_unit} onChange={set}>
+              <select className="unit" name={`${n}_unit`} aria-label={`${l} unit`} value={form[`${n}_unit`]} onChange={set}>
                 <option value="C">°C</option><option value="F">°F</option>
               </select>
               <input placeholder="Enter value" name={n} type="number" step="any" value={form[n]} onChange={set} required />
