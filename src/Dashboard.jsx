@@ -10,18 +10,12 @@ const fields = [['inlet', 'Hot Water Inlet'], ['outlet', 'Cold Water Outlet'], [
 export default function Dashboard({ user }) {
   const [form, setForm] = useState({ flow: '', flow_unit: 'm3/hr', inlet: '', outlet: '', wet_bulb: '', temp_unit: 'C' });
   const [shown, setShown] = useState(null);
-  const [history, setHistory] = useState([]);
   const [error, setError] = useState('');
   const [admin, setAdmin] = useState(null);
   const [otp, setOtp] = useState(false);
   const set = (e) => { setForm({ ...form, [e.target.name]: e.target.value }); setShown(null); };
 
-  async function load() {
-    const { data } = await supabase.from('readings').select('*').order('id', { ascending: false }).limit(10);
-    setHistory(data ?? []);
-  }
   useEffect(() => {
-    load();
     supabase.from('profiles').select('role').eq('id', user.id).single()
       .then(async ({ data }) => {
         const setting = await supabase.from('settings').select('require_otp').maybeSingle();
@@ -45,7 +39,6 @@ export default function Dashboard({ user }) {
     const { data, error } = await supabase.rpc('calculate', form);
     if (error) return setError(error.message);
     setShown({ inputs: form, result: data });
-    load();
   }
 
   const r = shown?.result;
@@ -71,17 +64,6 @@ export default function Dashboard({ user }) {
         </form>
         {error && <p className="error" role="alert">{error}</p>}
         {r && <Results key={r.id} inputs={shown.inputs} result={r} />}
-      </section>
-      <section className="noprint">
-        <h2>Recent readings</h2>
-        <ul className="list">
-          {history.map((h) => (
-            <li key={h.id}>
-              <span>{new Date(h.created_at).toLocaleString()}: {h.inputs.flow} {h.inputs.flow_unit}, {h.inputs.inlet}/{h.inputs.outlet}/{h.inputs.wet_bulb} °{h.inputs.temp_unit}, {h.result.capacity} RT</span>
-              <button onClick={() => { setShown({ ...h, result: { ...h.result, id: h.id } }); setForm(h.inputs); scrollTo(0, 0); }}>View</button>
-            </li>
-          ))}
-        </ul>
       </section>
       <div className="noprint"><Password /></div>
       {admin && <div className="noprint"><Admin /></div>}

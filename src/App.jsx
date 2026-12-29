@@ -85,11 +85,6 @@ export default function App() {
           <h2>Work in your own units</h2>
           <dl>{units.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
         </section>
-
-        <section>
-          <h2>Your recent readings</h2>
-          <p>Each account keeps its 10 most recent readings and results, so you can check an earlier selection.</p>
-        </section>
         </>}
       </main>
       <footer>© {new Date().getFullYear()} VoltMech Engineering</footer>
