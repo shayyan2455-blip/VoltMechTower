@@ -113,5 +113,6 @@ section.calc{max-width:760px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .result-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
 .result-head select{padding:.3rem .5rem}
 .pw{display:flex;align-items:stretch}
-.pw input{border-radius:8px 0 0 8px;min-width:0}
-.pw .reveal{border-radius:0 8px 8px 0;background:var(--bg2);color:var(--text);border:1px solid #8888;border-left:0;padding:.5rem .75rem;font-size:.9rem}
+.pw input{flex:1;border-radius:8px 0 0 8px;min-width:0}
+.pw .reveal{flex:none;white-space:nowrap;border-radius:0 8px 8px 0;background:var(--bg2);color:var(--text);border:1px solid #8888;border-left:0;padding:.5rem .75rem;font-size:.9rem}
+.row .pw{flex:1}
