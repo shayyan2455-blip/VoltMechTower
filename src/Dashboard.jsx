@@ -61,7 +61,6 @@ export default function Dashboard({ user }) {
         {tabs.map(([id, label]) => <a key={id} href={`#${id}`} aria-current={view === id ? 'page' : undefined}>{label}</a>)}
       </nav>
       <section className="calc" hidden={view !== 'calculator'}>
-        <nav className="crumbs" aria-label="Breadcrumb">Dashboard <span aria-hidden="true">›</span> <b>Cooling Tower</b></nav>
         <p className="eyebrow">VOLTMECH / SELECTION SUITE</p>
         <h1><strong>Cooling Tower</strong> Performance Calculator</h1>
         <p className="tagline">Precision engineering. Intelligent selection.</p>

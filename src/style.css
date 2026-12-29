@@ -65,10 +65,8 @@ section:has(.row)>*{transform:none;opacity:1}
 header.app{background:linear-gradient(135deg,#0f2e1f,#17422c);color:#fff;gap:.6rem}
 :root[data-theme=dark] header.app{background:#101010;border-bottom:2px solid var(--main)}
 header.app .brand,header.app .brand em,header.app .toggle{color:#fff}
-header.app .brand .logo{background:#fff;border-radius:8px;padding:4px;width:38px;height:38px}
+header.app .brand .logo{width:36px;height:39px}
 header.app .toggle{border-color:#fff6}
-header .profile{margin-left:auto;width:32px;color:#fff;display:grid}
-header .profile+.out{margin-left:0}
 header.app .out{background:none;border:1px solid #fff6}
 .profile svg,.stats svg{width:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 section.calc{max-width:760px;margin:0 auto;padding:1rem 1.25rem 3rem}
@@ -121,3 +119,8 @@ section.calc{max-width:760px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .tabs a[aria-current]{background:var(--btn);border-color:transparent;color:#fff}
 .page{max-width:760px;margin:0 auto;min-height:60vh}
 .page>section{padding:2rem 1.25rem}
+:root{--logo-tip:#8cc63f;--logo-mid:#009444;--logo-base:#006838;--logo-shadow:#1f2a24;--logo-fold:#055a34}
+:root[data-theme=dark]{--logo-tip:#ffb02e;--logo-mid:#ee6a12;--logo-base:#c9380c;--logo-shadow:#2a1208;--logo-fold:#7a2206}
+header.app .brand .logo{--logo-base:#007a42}
+:root[data-theme=dark] header.app .brand .logo{--logo-base:#c9380c}
+header .out{margin-left:auto}

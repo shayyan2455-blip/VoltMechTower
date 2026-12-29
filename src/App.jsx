@@ -53,7 +53,6 @@ export default function App() {
     <>
       <header className={user ? 'app' : ''}>
         <a className="brand" href="#top"><Logo /><span>VoltMech <em>Engineering</em></span></a>
-        {user && <a className="profile" href="#account" aria-label="Your account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg></a>}
         {user && <button className="out" onClick={() => supabase.auth.signOut()}>Log out</button>}
         <button className="toggle" onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
           aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}>
