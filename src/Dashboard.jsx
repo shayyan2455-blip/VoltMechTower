@@ -5,7 +5,7 @@ import Password from './Password.jsx';
 import Otp from './Otp.jsx';
 import Results from './Results.jsx';
 
-const fields = [['inlet', 'Hot Water Inlet'], ['outlet', 'Cold Water Outlet'], ['wet_bulb', 'Wet bulb']];
+const fields = [['inlet', 'Hot Water Inlet', 'hot'], ['outlet', 'Cold Water Outlet', 'cold'], ['wet_bulb', 'Wet bulb', '']];
 
 export default function Dashboard({ user }) {
   const [form, setForm] = useState({ flow: '', flow_unit: 'm3/hr', inlet: '', outlet: '', wet_bulb: '', temp_unit: 'C' });
@@ -52,7 +52,8 @@ export default function Dashboard({ user }) {
           <label>Water flow rate
             <span className="input-unit"><span className="unit">m3/hr</span><input name="flow" type="number" step="any" value={form.flow} onChange={set} required /></span>
           </label>
-          {fields.map(([n, l]) => <label key={n}>{l}
+          {fields.map(([n, l, accent]) => <label key={n} className={accent}>
+            <span className="tag">{l}</span>
             <span className="input-unit">
               <select className="unit" name="temp_unit" aria-label={`${l} unit`} value={form.temp_unit} onChange={set}>
                 <option value="C">°C</option><option value="F">°F</option>

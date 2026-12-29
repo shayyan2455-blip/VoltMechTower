@@ -5,10 +5,10 @@ const heatUnits = { kW: 1, 'BTU/hr': 3412.1425, 'kcal/hr': 859.845, TR: 0.284345
 const flowUnits = { 'm3/hr': 1, lpm: 1000 / 60, GPM: 1 / 0.227124708, IMGPM: 1 / 0.2727654 };
 const num = (v) => +v.toFixed(2);
 
-function Row({ label, value, unit, options, onChange }) {
+function Row({ label, value, unit, options, onChange, accent }) {
   return (
-    <div className="cell">
-      <span>{label}</span>
+    <div className={`cell ${accent ?? ''}`}>
+      <span className="tag">{label}</span>
       <b>{value} {unit}</b>
       <select aria-label={`${label} unit`} value={unit.replace('°', '')} onChange={(e) => onChange(e.target.value)}>
         {options.map((o) => <option key={o}>{o}</option>)}
@@ -23,8 +23,8 @@ export default function Results({ inputs, result: r }) {
   const [heat, setHeat] = useState('kW');
   const [chart, setChart] = useState('');
   const [error, setError] = useState('');
-  const t = (label, c, difference) => (
-    <Row label={label} value={temp === 'F' ? num(c * 9 / 5 + (difference ? 0 : 32)) : c} unit={`°${temp}`} options={['C', 'F']} onChange={setTemp} />
+  const t = (label, c, difference, accent) => (
+    <Row label={label} value={temp === 'F' ? num(c * 9 / 5 + (difference ? 0 : 32)) : c} unit={`°${temp}`} options={['C', 'F']} onChange={setTemp} accent={accent} />
   );
 
   async function printChart() {
@@ -38,8 +38,8 @@ export default function Results({ inputs, result: r }) {
   return (
     <div className="result">
       <div className="grid">
-        {t('Hot Water Inlet', r.inlet_c)}
-        {t('Cold Water Outlet', r.outlet_c)}
+        {t('Hot Water Inlet', r.inlet_c, false, 'hot')}
+        {t('Cold Water Outlet', r.outlet_c, false, 'cold')}
         {t('Wet bulb', r.wet_bulb_c)}
         <Row label="Water flow rate" value={num(r.flow_m3h * flowUnits[flow])} unit={flow} options={Object.keys(flowUnits)} onChange={setFlow} />
         {t('Range', r.range_c, true)}
@@ -47,10 +47,10 @@ export default function Results({ inputs, result: r }) {
         <Row label="Total Heat Load" value={num(r.heat_kw * heatUnits[heat])} unit={heat} options={Object.keys(heatUnits)} onChange={setHeat} />
       </div>
       <svg className="arrows" viewBox="0 0 520 80" role="img" aria-label="Range runs from hot water inlet to cold water outlet, approach from cold water outlet to wet bulb">
-        <path fill="#f00" d="M0 42h264V30l24 24-24 24V66H0z" />
-        <path fill="#0070c0" d="M290 42h186V30l24 24-24 24V66H290z" />
+        <path fill="var(--hot)" d="M0 42h264V30l24 24-24 24V66H0z" />
+        <path fill="var(--cold)" d="M290 42h186V30l24 24-24 24V66H290z" />
         <g fill="currentColor" fontSize="11">
-          <text x="0" y="18">Hot Water Inlet</text><text x="115" y="18">RANGE</text><text x="220" y="18">Cold Water Outlet</text><text x="355" y="18">APPROACH</text><text x="460" y="18">Wet bulb</text>
+          <text x="0" y="18" fill="var(--hot)">Hot Water Inlet</text><text x="115" y="18">RANGE</text><text x="220" y="18" fill="var(--cold)">Cold Water Outlet</text><text x="355" y="18">APPROACH</text><text x="460" y="18">Wet bulb</text>
         </g>
       </svg>
       <h3 className="total">Total cooling tower capacity required: {r.capacity} RT</h3>
