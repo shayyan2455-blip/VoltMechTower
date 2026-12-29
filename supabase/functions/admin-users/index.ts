@@ -1,15 +1,17 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const site = Deno.env.get('SITE_URL');
-const cors = {
-  'Access-Control-Allow-Origin': site ?? 'null',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-};
-const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
+const sites = (Deno.env.get('SITE_URL') ?? '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
 
 Deno.serve(async (req) => {
+  const origin = req.headers.get('Origin') ?? '';
+  const cors = {
+    'Access-Control-Allow-Origin': sites.includes(origin) ? origin : 'null',
+    'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+    'Vary': 'Origin',
+  };
+  const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: cors });
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
-  if (!site) return reply({ error: 'Server is not configured.' }, 500);
+  if (!sites.length) return reply({ error: 'Server is not configured.' }, 500);
   if (req.method !== 'POST') return reply({ error: 'Not allowed.' }, 405);
   const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
   const token = req.headers.get('Authorization')?.replace('Bearer ', '') ?? '';
