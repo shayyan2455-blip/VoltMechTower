@@ -11,7 +11,7 @@ export default function Login() {
     setBusy(true); setError('');
     const f = new FormData(e.target);
     const { error } = await supabase.auth.signInWithPassword({ email: f.get('email'), password: f.get('password') });
-    if (error) setError(error.message);
+    if (error) setError('Could not log in. Check your email and password.');
     setBusy(false);
   }
 
