@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import Admin from './Admin.jsx';
+import Password from './Password.jsx';
 import Results from './Results.jsx';
 
 const fields = [['inlet', 'Water inlet (TWin)'], ['outlet', 'Water outlet (TWout)'], ['wet_bulb', 'Wet bulb (TWB)']];
@@ -22,6 +23,15 @@ export default function Dashboard({ user }) {
     supabase.from('profiles').select('role').eq('id', user.id).single()
       .then(({ data }) => setAdmin(data?.role === 'superadmin'));
   }, [user.id]);
+
+  useEffect(() => {
+    let last = Date.now();
+    const touch = () => { last = Date.now(); };
+    const events = ['pointerdown', 'pointermove', 'keydown', 'scroll'];
+    events.forEach((n) => addEventListener(n, touch, { passive: true }));
+    const timer = setInterval(() => { if (Date.now() - last > 15 * 60 * 1000) supabase.auth.signOut(); }, 30000);
+    return () => { clearInterval(timer); events.forEach((n) => removeEventListener(n, touch)); };
+  }, []);
 
   async function submit(e) {
     e.preventDefault();
@@ -59,6 +69,7 @@ export default function Dashboard({ user }) {
           ))}
         </ul>
       </section>
+      <div className="noprint"><Password /></div>
       {admin && <div className="noprint"><Admin /></div>}
     </>
   );
