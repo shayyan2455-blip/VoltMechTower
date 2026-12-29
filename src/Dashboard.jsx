@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import Admin from './Admin.jsx';
 import Password from './Password.jsx';
+import Otp from './Otp.jsx';
 import Results from './Results.jsx';
 
 const fields = [['inlet', 'Water inlet (TWin)'], ['outlet', 'Water outlet (TWout)'], ['wet_bulb', 'Wet bulb (TWB)']];
@@ -11,7 +12,8 @@ export default function Dashboard({ user }) {
   const [shown, setShown] = useState(null);
   const [history, setHistory] = useState([]);
   const [error, setError] = useState('');
-  const [admin, setAdmin] = useState(false);
+  const [admin, setAdmin] = useState(null);
+  const [otp, setOtp] = useState(false);
   const set = (e) => { setForm({ ...form, [e.target.name]: e.target.value }); setShown(null); };
 
   async function load() {
@@ -21,7 +23,11 @@ export default function Dashboard({ user }) {
   useEffect(() => {
     load();
     supabase.from('profiles').select('role').eq('id', user.id).single()
-      .then(({ data }) => setAdmin(data?.role === 'superadmin'));
+      .then(async ({ data }) => {
+        const setting = await supabase.from('settings').select('require_otp').maybeSingle();
+        setOtp(Boolean(setting.data?.require_otp));
+        setAdmin(data?.role === 'superadmin');
+      });
   }, [user.id]);
 
   useEffect(() => {
@@ -43,7 +49,9 @@ export default function Dashboard({ user }) {
   }
 
   const r = shown?.result;
-  return (
+  if (admin === null) return <section><p>Loading…</p></section>;
+
+  const page = (
     <>
       <section>
         <h2>Select a cooling tower</h2>
@@ -73,4 +81,5 @@ export default function Dashboard({ user }) {
       {admin && <div className="noprint"><Admin /></div>}
     </>
   );
+  return admin && otp ? <Otp>{page}</Otp> : page;
 }

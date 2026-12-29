@@ -17,8 +17,13 @@ Deno.serve(async (req) => {
   if (!user) return reply({ error: 'Not allowed.' }, 401);
   const { data: me } = await db.from('profiles').select('role').eq('id', user.id).single();
   if (me?.role !== 'superadmin') return reply({ error: 'Not allowed.' }, 403);
-  const claims = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
-  if (claims.aal !== 'aal2') return reply({ mfa: true });
+
+  const { data: setting } = await db.from('settings').select('require_otp').maybeSingle();
+  if (setting?.require_otp) {
+    const claims = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+    const { data: passed } = await db.from('otp').select('id').eq('session_id', claims.session_id).eq('verified', true).limit(1);
+    if (!passed?.length) return reply({ error: 'Enter your email code first.' }, 403);
+  }
 
   const body = await req.json().catch(() => null);
   if (!body) return reply({ error: 'Bad request.' }, 400);
