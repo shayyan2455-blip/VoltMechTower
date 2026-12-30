@@ -52,7 +52,7 @@ export default function Dashboard({ user }) {
   const r = shown?.result;
   if (admin === null) return <section><p>Loading…</p></section>;
 
-  const tabs = [['calculator', 'Calculator'], ['account', 'Change password'], ...(admin ? [['accounts', 'Accounts']] : [])];
+  const tabs = [['calculator', 'Calculator'], ['account', 'Change password'], ...(admin ? [['accounts', 'Create Account']] : [])];
   const view = tabs.find(([id]) => hash === `#${id}`)?.[0] ?? 'calculator';
 
   const page = (
@@ -65,7 +65,7 @@ export default function Dashboard({ user }) {
         <h1><strong>Cooling Tower</strong> Performance Calculator</h1>
         <p className="tagline">Precision engineering. Intelligent selection.</p>
         <div className="stats">
-          {[['Water Flow', 'm³/hr', 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],
+          {[['Water Flow', form.flow_unit, 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],
             ['Temperature', `°${form.inlet_unit}`, 'M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z'],
             ['Approach', `°${outUnit}`, 'M4 4h16v16H4zM4 15l5-5 4 4 7-7']].map(([label, value, icon]) => (
             <div key={label}>
@@ -78,7 +78,12 @@ export default function Dashboard({ user }) {
         <form className="panel" onSubmit={submit}>
           <div className="panel-head"><h2>Operating Parameters</h2><span>01 / INPUT</span></div>
           <label className="wide">Water Flow Rate
-            <span className="input-unit"><span className="unit">m³/hr</span><input placeholder="Enter value" name="flow" type="number" step="any" value={form.flow} onChange={set} required /></span>
+            <span className="input-unit">
+              <select className="unit" name="flow_unit" aria-label="Water flow rate unit" value={form.flow_unit} onChange={set}>
+                {['m3/hr', 'lpm', 'GPM', 'IMGPM'].map((u) => <option key={u} value={u}>{u}</option>)}
+              </select>
+              <input placeholder="Enter value" name="flow" type="number" step="any" value={form.flow} onChange={set} required />
+            </span>
           </label>
           {fields.map(([n, l, accent]) => <label key={n} className={n === 'wet_bulb' ? 'wide' : accent}>{l}
             <span className="input-unit">

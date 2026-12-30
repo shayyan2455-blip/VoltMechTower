@@ -33,7 +33,7 @@ export default function Admin() {
 
   return (
     <section>
-      <h2>Accounts</h2>
+      <h2>Create Account</h2>
       <form className="row" onSubmit={add}>
         <input name="email" type="email" placeholder="Email" aria-label="Email" required />
         <input name="password" type="password" placeholder="Password (10+ characters)" aria-label="Password" minLength="10" autoComplete="new-password" required />
