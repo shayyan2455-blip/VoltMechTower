@@ -94,8 +94,8 @@ section.calc{max-width:760px;margin:0 auto;padding:1rem 1.25rem 3rem}
 .joined select{width:auto}
 .panel button{padding:1rem;border-radius:14px;font-size:1.1rem}
 @media(max-width:800px){header.app .out{padding:.4rem .7rem}}
-.hot .input-unit,.cold .input-unit{position:relative;padding-left:.5rem}
-.hot .input-unit::before,.cold .input-unit::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:2px;background:var(--hot)}
+.hot .input-unit,.cold .input-unit{position:relative}
+.hot .input-unit::before,.cold .input-unit::before{content:'';position:absolute;left:-4px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--hot)}
 .cold .input-unit::before{background:var(--cold)}
 .result .label{font-weight:500}
 .capacity{font:700 4.5rem/1.1 'Barlow Condensed',sans-serif}
