@@ -122,4 +122,6 @@ section.calc{max-width:760px;margin:0 auto;padding:1rem 1.25rem 3rem}
 :root[data-theme=dark]{--logo-tip:#ffb02e;--logo-mid:#ee6a12;--logo-base:#c9380c;--logo-shadow:#2a1208;--logo-fold:#7a2206}
 header.app .brand .logo{--logo-base:#007a42}
 :root[data-theme=dark] header.app .brand .logo{--logo-base:#c9380c}
-header .out{margin-left:auto}
+header .out{margin-left:auto}.tabs{scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media(max-width:600px){.tabs{gap:.4rem;padding:.75rem .75rem 0}.tabs a{flex:1 1 auto;display:grid;place-items:center;text-align:center;white-space:normal;padding:.5rem .4rem;font-size:.95rem;line-height:1.25}}
