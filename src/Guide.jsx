@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { supabase } from './supabase.js';
 
-const email = 'voltmechcoolingtower@gmail.com';
+const email = 'voltmechcooolingtower@gmail.com';
 
 export default function Guide({ shown }) {
   const [status, setStatus] = useState({});
