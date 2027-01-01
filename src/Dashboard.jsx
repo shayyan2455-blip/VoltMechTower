@@ -127,7 +127,7 @@ export default function Dashboard({ user }) {
         {error && <p className="error" role="alert">{error}</p>}
         {r && <Results key={r.id} result={r} unit={outUnit} onUnit={setOutUnit} chartUrl={shown?.chartUrl} />}
       </section>
-      {view === 'guide' && <div className="page noprint"><Guide shown={shown} userEmail={user.email} /></div>}
+      {view === 'guide' && <div className="page noprint"><Guide shown={shown} /></div>}
       {view === 'account' && <div className="page noprint"><Password /></div>}
       {view === 'accounts' && <div className="page noprint"><Admin /></div>}
     </>

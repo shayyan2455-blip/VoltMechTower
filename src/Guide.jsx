@@ -5,7 +5,7 @@ const email = 'voltmechcooolingtower@gmail.com';
 const flowNames = { 'm3/hr': 'm³/hr', lpm: 'LPM', GPM: 'US GPM', IMGPM: 'Imperial GPM' };
 const flowName = (u) => flowNames[u] ?? u ?? '';
 
-export default function Guide({ shown, userEmail }) {
+export default function Guide({ shown }) {
   const [status, setStatus] = useState({});
   const [busy, setBusy] = useState(false);
   const [readings, setReadings] = useState(() => (shown ? [{ id: shown.result.id, inputs: shown.inputs, result: shown.result }] : []));
@@ -79,8 +79,7 @@ export default function Guide({ shown, userEmail }) {
         <label>Name<input name="name" maxLength="100" required /></label>
         <label>Phone (optional)<input name="phone" type="tel" maxLength="40" /></label>
         <label className="wide">Email
-          <input name="email" type="email" maxLength="254" placeholder="you@company.com" autoComplete="email"
-            defaultValue={userEmail ?? ''} required />
+          <input name="email" type="email" maxLength="254" placeholder="you@company.com" required />
         </label>
         <label className="wide">Message<textarea name="message" rows="5" maxLength="3000" placeholder="Invoice request or other help" required /></label>
 

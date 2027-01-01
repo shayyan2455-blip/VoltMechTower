@@ -30,9 +30,9 @@ function calcPlain(inputs: Inputs, result: Record<string, any>, calcUrl: string,
 function calcHtml(inputs: Inputs, result: Record<string, any>, calcUrl: string, chartUrl: string) {
   const options: Options = Array.isArray(result.options) ? result.options : [];
   const row = (label: string, value: string) =>
-    `<tr><td style="padding:4px 0;color:#5b6b60;width:44%">${label}</td><td style="padding:4px 0;font-weight:bold">${value}</td></tr>`;
+    `<tr><td style="padding:4px 0;color:#17422c;width:44%;font-weight:bold"><strong>${label}</strong></td><td style="padding:4px 0">${value}</td></tr>`;
   const cell = 'padding:6px 0;border-bottom:1px solid #edf3ed';
-  const head = 'padding:4px 0;border-bottom:1px solid #dbe7db;color:#5b6b60;font-size:12px;text-transform:uppercase;letter-spacing:.5px';
+  const head = 'padding:4px 0;border-bottom:1px solid #dbe7db;color:#17422c;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:.5px';
   const buttons = [
     calcUrl
       ? `<td style="padding-right:10px"><a href="${esc(calcUrl)}" style="display:inline-block;background:#1f6b3c;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:12px 20px;border-radius:8px">Open in Calculator</a></td>`
@@ -43,8 +43,8 @@ function calcHtml(inputs: Inputs, result: Record<string, any>, calcUrl: string, 
   ].join('');
   return `
   <div style="margin-top:24px;border:1px solid #dbe7db;border-radius:12px;padding:18px 20px">
-    <div style="font-size:12px;color:#5b6b60;text-transform:uppercase;letter-spacing:.8px">Attached calculation</div>
-    <div style="font-size:26px;font-weight:bold;color:#17422c;margin:4px 0 12px">${esc(result.capacity)} RT <span style="font-size:13px;font-weight:normal;color:#5b6b60">required capacity</span></div>
+    <div style="font-size:13px;color:#17422c;font-weight:bold;text-transform:uppercase;letter-spacing:.8px"><strong>Attached calculation</strong></div>
+    <div style="font-size:26px;font-weight:bold;color:#17422c;margin:4px 0 12px"><strong>${esc(result.capacity)} RT</strong> <span style="font-size:13px;font-weight:normal;color:#5b6b60">required capacity</span></div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.5;border-collapse:collapse">
       ${row('Water flow rate', `${esc(inputs.flow)} ${esc(flowName(inputs.flow_unit))}`)}
       ${row('Hot water inlet', `${esc(inputs.inlet)} °${esc(inputs.inlet_unit)}`)}
@@ -53,9 +53,9 @@ function calcHtml(inputs: Inputs, result: Record<string, any>, calcUrl: string, 
       ${row('Range / Approach', `${esc(result.range_c)} °C / ${esc(result.approach_c)} °C`)}
       ${row('Heat load', `${esc(Number(result.heat_kw).toLocaleString('en-US', { maximumFractionDigits: 1 }))} kW`)}
     </table>
-    <div style="margin-top:14px;font-size:12px;color:#5b6b60;text-transform:uppercase;letter-spacing:.8px">Model options</div>
+    <div style="margin-top:14px;font-size:13px;color:#17422c;font-weight:bold;text-transform:uppercase;letter-spacing:.8px"><strong>Model options</strong></div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;border-collapse:collapse">
-      <tr><td style="${head}">Cell size</td><td style="${head}">Cells</td><td style="${head};text-align:right">Total</td></tr>
+      <tr><td style="${head}"><strong>Cell size</strong></td><td style="${head}"><strong>Cells</strong></td><td style="${head};text-align:right"><strong>Total</strong></td></tr>
       ${options.map((o) => `<tr><td style="${cell}">${esc(o.size)} RT</td><td style="${cell}">${esc(o.cells)}</td><td style="${cell};text-align:right">${esc(o.total)} RT</td></tr>`).join('')}
     </table>
     ${buttons ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:18px"><tr>${buttons}</tr></table>` : ''}
@@ -106,17 +106,17 @@ Deno.serve(async (req) => {
   <div style="background:#eef7ee;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#13261a">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;margin:0 auto;background:#ffffff;border-radius:14px;overflow:hidden;border:1px solid #dbe7db">
       <tr><td style="background:#17422c;padding:20px 26px;color:#ffffff">
-        <div style="font-size:13px;letter-spacing:1.5px;opacity:.85">VOLTMECH ENGINEERING</div>
-        <div style="font-size:22px;font-weight:bold;margin-top:4px">New technical enquiry</div>
+        <div style="font-size:13px;font-weight:bold;letter-spacing:1.5px;opacity:.9"><strong>VOLTMECH ENGINEERING</strong></div>
+        <div style="font-size:24px;font-weight:bold;margin-top:4px"><strong>New technical enquiry</strong></div>
       </td></tr>
       <tr><td style="padding:24px 26px">
         <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.5;border-collapse:collapse">
-          <tr><td style="padding:3px 0;color:#5b6b60;width:110px">Name</td><td style="padding:3px 0;font-weight:bold">${esc(name)}</td></tr>
-          <tr><td style="padding:3px 0;color:#5b6b60">Email</td><td style="padding:3px 0;font-weight:bold"><a href="mailto:${esc(email)}" style="color:#1f6b3c">${esc(email)}</a></td></tr>
-          <tr><td style="padding:3px 0;color:#5b6b60">Phone</td><td style="padding:3px 0">${phone ? esc(phone) : '—'}</td></tr>
-          <tr><td style="padding:3px 0;color:#5b6b60">Account</td><td style="padding:3px 0">${esc(account)}</td></tr>
+          <tr><td style="padding:3px 0;color:#17422c;width:110px;font-weight:bold"><strong>Name</strong></td><td style="padding:3px 0;font-weight:bold">${esc(name)}</td></tr>
+          <tr><td style="padding:3px 0;color:#17422c;font-weight:bold"><strong>Email</strong></td><td style="padding:3px 0;font-weight:bold"><a href="mailto:${esc(email)}" style="color:#1f6b3c">${esc(email)}</a></td></tr>
+          <tr><td style="padding:3px 0;color:#17422c;font-weight:bold"><strong>Phone</strong></td><td style="padding:3px 0">${phone ? esc(phone) : '—'}</td></tr>
+          <tr><td style="padding:3px 0;color:#17422c;font-weight:bold"><strong>Account</strong></td><td style="padding:3px 0">${esc(account)}</td></tr>
         </table>
-        <div style="margin-top:18px;font-size:12px;color:#5b6b60;text-transform:uppercase;letter-spacing:.8px">Message</div>
+        <div style="margin-top:18px;font-size:13px;color:#17422c;font-weight:bold;text-transform:uppercase;letter-spacing:.8px"><strong>Message</strong></div>
         <div style="margin-top:6px;padding:14px 16px;background:#eef7ee;border-left:4px solid #24713f;border-radius:6px;font-size:15px;line-height:1.55;white-space:pre-wrap">${esc(message)}</div>
         ${calc ? calcHtml(calc.inputs, calc.result, calc.calcUrl, calc.chartUrl) : ''}
       </td></tr>
