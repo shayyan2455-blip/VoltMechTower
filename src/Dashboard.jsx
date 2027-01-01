@@ -8,6 +8,17 @@ import Results from './Results.jsx';
 
 const fields = [['inlet', 'Hot Water Inlet', 'hot'], ['outlet', 'Cold Water Outlet', 'cold'], ['wet_bulb', 'Wet bulb', '']];
 
+function decodeCalc(value) {
+  try {
+    const b64 = value.replace(/-/g, '+').replace(/_/g, '/');
+    const bin = atob(b64.padEnd(Math.ceil(b64.length / 4) * 4, '='));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    return null;
+  }
+}
+
 export default function Dashboard({ user }) {
   const [form, setForm] = useState({ flow: '', flow_unit: 'm3/hr', inlet: '', outlet: '', wet_bulb: '', inlet_unit: 'C', outlet_unit: 'C', wet_bulb_unit: 'C' });
   const [shown, setShown] = useState(null);
@@ -22,6 +33,23 @@ export default function Dashboard({ user }) {
     const change = () => { setHash(location.hash); scrollTo(0, 0); };
     addEventListener('hashchange', change);
     return () => removeEventListener('hashchange', change);
+  }, []);
+
+  useEffect(() => {
+    const param = new URLSearchParams(location.search).get('calc');
+    if (!param) return;
+    const shared = decodeCalc(param);
+    if (!shared?.i || !shared?.r) return;
+    const inputs = shared.i;
+    setForm((f) => ({
+      ...f,
+      flow: inputs.flow ?? '', flow_unit: inputs.flow_unit ?? f.flow_unit,
+      inlet: inputs.inlet ?? '', inlet_unit: inputs.inlet_unit ?? f.inlet_unit,
+      outlet: inputs.outlet ?? '', outlet_unit: inputs.outlet_unit ?? f.outlet_unit,
+      wet_bulb: inputs.wet_bulb ?? '', wet_bulb_unit: inputs.wet_bulb_unit ?? f.wet_bulb_unit,
+    }));
+    setOutUnit(inputs.outlet_unit === 'F' ? 'F' : 'C');
+    setShown({ inputs, result: shared.r, chartUrl: typeof shared.c === 'string' ? shared.c : '' });
   }, []);
 
   useEffect(() => {
@@ -97,9 +125,9 @@ export default function Dashboard({ user }) {
           <button className="wide">Run Calculation →</button>
         </form>
         {error && <p className="error" role="alert">{error}</p>}
-        {r && <Results key={r.id} result={r} unit={outUnit} onUnit={setOutUnit} />}
+        {r && <Results key={r.id} result={r} unit={outUnit} onUnit={setOutUnit} chartUrl={shown?.chartUrl} />}
       </section>
-      {view === 'guide' && <div className="page noprint"><Guide shown={shown} /></div>}
+      {view === 'guide' && <div className="page noprint"><Guide shown={shown} userEmail={user.email} /></div>}
       {view === 'account' && <div className="page noprint"><Password /></div>}
       {view === 'accounts' && <div className="page noprint"><Admin /></div>}
     </>

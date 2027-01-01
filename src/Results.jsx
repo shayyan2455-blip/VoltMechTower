@@ -1,22 +1,63 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { supabase } from './supabase.js';
 
 const num = (v) => +v.toFixed(2);
+const toDataUrl = (svg) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 
-export default function Results({ result: r, unit: chosen, onUnit }) {
+export default function Results({ result: r, unit: chosen, onUnit, chartUrl }) {
   const [chart, setChart] = useState('');
   const [error, setError] = useState('');
+  const svgRef = useRef('');
+  const printOnLoad = useRef(false);
   const f = chosen === 'F';
   const unit = f ? '°F' : '°C';
   const temp = (c) => `${f ? num(c * 9 / 5 + 32) : c} ${unit}`;
   const gap = (c) => `${f ? num(c * 9 / 5) : c} ${unit}`;
 
+  async function loadChart() {
+    if (svgRef.current) return svgRef.current;
+    let data;
+    if (chartUrl) {
+      const res = await fetch(chartUrl);
+      if (!res.ok) throw new Error('Could not load the chart.');
+      data = await res.text();
+    } else {
+      const { data: out, error: rpcError } = await supabase.rpc('chart', { reading: r.id });
+      if (rpcError) throw rpcError;
+      data = out;
+    }
+    svgRef.current = data;
+    setChart(toDataUrl(data));
+    return data;
+  }
+
   async function printChart() {
     setError('');
-    if (chart) return print();
-    const { data, error } = await supabase.rpc('chart', { reading: r.id });
-    if (error) return setError(error.message);
-    setChart(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(data)}`);
+    if (chart) return window.print();
+    printOnLoad.current = true;
+    try {
+      await loadChart();
+    } catch (e) {
+      printOnLoad.current = false;
+      setError(e.message || 'Could not load the chart.');
+    }
+  }
+
+  async function downloadChart() {
+    setError('');
+    try {
+      const data = await loadChart();
+      const url = URL.createObjectURL(new Blob([data], { type: 'image/svg+xml' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `VoltMech-selection-chart-${r.id ?? 'chart'}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {
+      setError(e.message || 'Could not download the chart.');
+    }
   }
 
   return (
@@ -40,9 +81,17 @@ export default function Results({ result: r, unit: chosen, onUnit }) {
         <thead><tr><th>Cell size</th><th>Cells</th><th>Total</th></tr></thead>
         <tbody>{r.options.map((o) => <tr key={o.cells}><td>{o.size} RT</td><td>{o.cells}</td><td>{o.total} RT</td></tr>)}</tbody>
       </table>
-      <button className="link" onClick={printChart}>Print Chart</button>
+      <div className="result-actions">
+        <button className="link" onClick={printChart}>Print Chart</button>
+        <button className="link" onClick={downloadChart}>Download Chart</button>
+      </div>
       {error && <p className="error" role="alert">{error}</p>}
-      {chart && <img className="chart" src={chart} alt="Selection chart" onLoad={() => print()} />}
+      {chart && <img className="chart" src={chart} alt="Selection chart" onLoad={() => {
+        if (printOnLoad.current) {
+          printOnLoad.current = false;
+          window.print();
+        }
+      }} />}
     </div>
   );
 }

@@ -131,5 +131,24 @@ header.app .brand .logo{width:46px;height:50px;flex:none;filter:drop-shadow(0 2p
 .guide a{color:var(--main);word-break:break-all}
 .guide .panel{margin-top:1.5rem}
 .panel textarea{display:block;width:100%;font:inherit;padding:.7rem;border-radius:8px;border:1px solid #8888;background:var(--bg2);color:var(--text);resize:vertical}
-.panel label.check{display:flex;align-items:center;gap:.6rem}
-.panel .check input{width:auto}
+.attach-card{display:grid;gap:.85rem;padding:.9rem 1rem;border:1px solid #8884;border-radius:14px;background:var(--bg2)}
+.attach-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.attach-head b{display:block;font-size:.95rem}
+.attach-head span{display:block;font-size:.8rem;opacity:.7;line-height:1.35}
+.panel button.switch{position:relative;flex:none;width:48px;height:28px;padding:0;border-radius:99px;background:#8886;transition:background .15s}
+.panel button.switch::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .15s}
+.panel button.switch[aria-checked=true]{background:var(--main)}
+.panel button.switch[aria-checked=true]::after{transform:translateX(20px)}
+.panel button.switch:disabled{opacity:.4;cursor:not-allowed}
+.attach-select{width:100%}
+.attach-preview{display:grid;gap:.6rem;padding:.85rem;border:1px solid #8883;border-radius:12px;background:var(--bg)}
+.attach-preview-top{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.attach-cap{font-size:.9rem;opacity:.85}
+.attach-cap b{font:700 2.1rem/1 'Barlow Condensed',sans-serif;color:var(--main)}
+.attach-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem .9rem}
+.attach-facts div{display:grid;gap:.1rem}
+.attach-facts dt{font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
+.attach-facts dd{margin:0;font-size:.9rem;font-weight:500}
+.attach-models{font-size:.8rem;opacity:.75}
+.result-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
+.result-actions .link{padding:.5rem 1rem;border-radius:8px;background:none;border:1px solid var(--main);color:var(--main);font-size:.95rem}
