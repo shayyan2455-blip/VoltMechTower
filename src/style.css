@@ -125,3 +125,11 @@ header.app .brand .logo{--logo-base:#007a42}
 header .out{margin-left:auto}.tabs{scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 @media(max-width:600px){.tabs{gap:.4rem;padding:.75rem .75rem 0}.tabs a{flex:1 1 auto;display:grid;place-items:center;text-align:center;white-space:normal;padding:.5rem .4rem;font-size:.95rem;line-height:1.25}}
+header.app .brand .logo{width:46px;height:50px;flex:none;filter:drop-shadow(0 2px 3px #0008);--logo-tip:#e2ff7a;--logo-mid:#7ee04f;--logo-base:#35b85c;--logo-shadow:#0c6b37;--logo-fold:#1f9a50}
+:root[data-theme=dark] header.app .brand .logo{--logo-tip:#ffd45e;--logo-mid:#ff8c1f;--logo-base:#ff5a1f;--logo-shadow:#a83608;--logo-fold:#e2560f}
+.guide ul{padding-left:1.2rem;margin-bottom:1rem}
+.guide a{color:var(--main);word-break:break-all}
+.guide .panel{margin-top:1.5rem}
+.panel textarea{display:block;width:100%;font:inherit;padding:.7rem;border-radius:8px;border:1px solid #8888;background:var(--bg2);color:var(--text);resize:vertical}
+.panel label.check{display:flex;align-items:center;gap:.6rem}
+.panel .check input{width:auto}

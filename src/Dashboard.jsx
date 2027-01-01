@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 import Admin from './Admin.jsx';
+import Guide from './Guide.jsx';
 import Password from './Password.jsx';
 import Otp from './Otp.jsx';
 import Results from './Results.jsx';
@@ -52,7 +53,7 @@ export default function Dashboard({ user }) {
   const r = shown?.result;
   if (admin === null) return <section><p>Loading…</p></section>;
 
-  const tabs = [['calculator', 'Calculator'], ['account', 'Change password'], ...(admin ? [['accounts', 'Create Account']] : [])];
+  const tabs = [['calculator', 'Calculator'], ['guide', 'Technical guide'], ['account', 'Change password'], ...(admin ? [['accounts', 'Create Account']] : [])];
   const view = tabs.find(([id]) => hash === `#${id}`)?.[0] ?? 'calculator';
 
   const page = (
@@ -98,6 +99,7 @@ export default function Dashboard({ user }) {
         {error && <p className="error" role="alert">{error}</p>}
         {r && <Results key={r.id} result={r} unit={outUnit} onUnit={setOutUnit} />}
       </section>
+      {view === 'guide' && <div className="page noprint"><Guide shown={shown} /></div>}
       {view === 'account' && <div className="page noprint"><Password /></div>}
       {view === 'accounts' && <div className="page noprint"><Admin /></div>}
     </>
