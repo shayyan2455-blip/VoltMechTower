@@ -81,7 +81,7 @@ export default function Dashboard({ user }) {
   const r = shown?.result;
   if (admin === null) return <section><p>Loading…</p></section>;
 
-  const tabs = [['calculator', 'Calculator'], ['guide', 'Technical guide'], ['account', 'Change password'], ...(admin ? [['accounts', 'Create Account']] : [])];
+  const tabs = [['calculator', 'Calculator'], ['guide', 'Technical Guide'], ['account', 'Change Password'], ...(admin ? [['accounts', 'Create Account']] : [])];
   const view = tabs.find(([id]) => hash === `#${id}`)?.[0] ?? 'calculator';
 
   const page = (

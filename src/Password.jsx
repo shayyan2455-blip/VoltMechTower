@@ -19,7 +19,7 @@ export default function Password() {
 
   return (
     <section>
-      <h2>Change password</h2>
+      <h2>Change Password</h2>
       <form className="row passwords" onSubmit={save}>
         {[['password', 'New password'], ['again', 'Repeat new password']].map(([n, l]) => (
           <PasswordInput key={n} name={n} placeholder={l} aria-label={l} minLength="10" autoComplete="new-password" required />
