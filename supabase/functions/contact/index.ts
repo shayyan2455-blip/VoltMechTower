@@ -132,7 +132,7 @@ Deno.serve(async (req) => {
       auth: { user: Deno.env.get('GMAIL_USER'), pass: Deno.env.get('GMAIL_APP_PASSWORD') } });
     await mail.sendMail({
       from: Deno.env.get('GMAIL_USER'),
-      to: Deno.env.get('SUPPORT_EMAIL'),
+      to: Deno.env.get('SUPPORT_EMAIL') || 'mech@voltmech.com.pk',
       replyTo: { name, address: email },
       subject: `VoltMech technical enquiry — ${name.replace(/[\r\n]+/g, ' ')}`,
       text: plain,

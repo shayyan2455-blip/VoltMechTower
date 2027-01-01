@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from './supabase.js';
 
-const email = 'voltmechcooolingtower@gmail.com';
+const email = 'mech@voltmech.com.pk';
 const flowNames = { 'm3/hr': 'm³/hr', lpm: 'LPM', GPM: 'US GPM', IMGPM: 'Imperial GPM' };
 const flowName = (u) => flowNames[u] ?? u ?? '';
 
